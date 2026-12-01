@@ -1,0 +1,49 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4-alpine
+    environment:
+      POSTGRES_DB: kulo_air
+      POSTGRES_USER: kulo
+      POSTGRES_PASSWORD: kulo_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - kulo_pgdata:/var/lib/postgresql/data
+      - ./apps/api/db/schema.postgres.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kulo -d kulo_air"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "4000:4000"
+    environment:
+      PORT: 4000
+      HOST: 0.0.0.0
+      DEMO_MODE: "true"
+      ENABLE_LIVE_WEATHER: "true"
+      DATABASE_PATH: /app/data/kulo.db
+      AUTH_SECRET: ${AUTH_SECRET:-change-this-in-production}
+      OPENAQ_API_KEY: ${OPENAQ_API_KEY:-}
+      CPCB_API_KEY: ${CPCB_API_KEY:-}
+      MQTT_BROKER_URL: ${MQTT_BROKER_URL:-}
+    volumes:
+      - kulo_sqlite:/app/data
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+
+volumes:
+  kulo_pgdata:
+  kulo_sqlite:

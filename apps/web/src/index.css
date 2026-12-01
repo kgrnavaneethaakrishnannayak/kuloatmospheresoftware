@@ -1,0 +1,102 @@
+@import 'leaflet/dist/leaflet.css';
+@import 'maplibre-gl/dist/maplibre-gl.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --kulo-navy: #0B2239;
+    --kulo-navy-mid: #0F2942;
+    --kulo-charcoal: #1E293B;
+    --kulo-canvas: #F1F5F9;
+    --kulo-surface: #FFFFFF;
+    --kulo-border: #D8E0E8;
+    --kulo-teal: #0D9488;
+    --kulo-amber: #D97706;
+    --kulo-orange: #EA580C;
+    --kulo-red: #DC2626;
+    --kulo-muted: #64748B;
+  }
+
+  html {
+    font-family: 'Inter', 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    font-size: 13.5px;
+    color: #0F172A;
+    background: #F1F5F9;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.kulo-panel {
+  @apply bg-white border border-[#D8E0E8] rounded-sm shadow-[0_1px_2px_rgba(11,34,57,0.04)] transition-colors duration-150;
+}
+
+.kulo-panel-dark {
+  @apply bg-[#0B2239] text-slate-100 border border-slate-800 rounded-sm;
+}
+
+.kulo-panel-header {
+  @apply px-3 py-2 border-b border-[#D8E0E8] flex items-center justify-between gap-2 bg-slate-50/90;
+}
+
+.kulo-kpi-cell {
+  @apply bg-white border border-[#D8E0E8] rounded-sm px-2.5 py-2 flex flex-col justify-between transition-colors hover:border-slate-300;
+}
+
+.kulo-toolbar {
+  @apply bg-white border border-[#D8E0E8] rounded-sm px-3 py-2 flex flex-wrap items-center justify-between gap-2;
+}
+
+.kulo-table {
+  @apply w-full text-left border-collapse text-xs;
+}
+
+.kulo-table th {
+  @apply px-2.5 py-2 font-semibold text-slate-600 uppercase tracking-wider text-[10px] bg-slate-100/90 border-b border-[#D8E0E8] whitespace-nowrap select-none;
+}
+
+.kulo-table td {
+  @apply px-2.5 py-1.5 border-b border-slate-100 align-middle;
+}
+
+.kulo-table tbody tr {
+  @apply transition-colors hover:bg-slate-50/80;
+}
+
+.leaflet-container {
+  font-family: 'Inter', 'IBM Plex Sans', system-ui, sans-serif;
+  background: #e8eef3;
+}
+
+.kulo-ward-tooltip {
+  background: rgba(11, 34, 57, 0.96);
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 3px;
+  padding: 6px 9px;
+  font-size: 11px;
+  box-shadow: 0 4px 12px rgba(11, 34, 57, 0.28);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
